@@ -1,0 +1,53 @@
+{
+  "manifest_version": 3,
+  "name": "RecruiterRadar",
+  "version": "1.0",
+  "description": "Save jobs from LinkedIn, IrishJobs, Indeed and Jobs.ie into RecruiterRadar.",
+
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "RecruiterRadar"
+  },
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "permissions": [
+    "storage",
+    "activeTab",
+    "tabs",
+    "scripting"
+  ],
+
+  "host_permissions": [
+    "https://www.linkedin.com/*",
+    "https://*.linkedin.com/*",
+    "https://www.irishjobs.ie/*",
+    "https://*.irishjobs.ie/*",
+    "https://www.indeed.com/*",
+    "https://*.indeed.com/*",
+    "https://www.jobs.ie/*",
+    "https://*.jobs.ie/*",
+    "https://recruiter-radar.com/*",
+    "https://*.recruiter-radar.com/*",
+    "https://hmekaozqikoyzoxxjfeb.supabase.co/*"
+  ],
+
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.linkedin.com/*",
+        "https://*.linkedin.com/*",
+        "https://www.irishjobs.ie/*",
+        "https://*.irishjobs.ie/*",
+        "https://www.indeed.com/*",
+        "https://*.indeed.com/*",
+        "https://www.jobs.ie/*",
+        "https://*.jobs.ie/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
